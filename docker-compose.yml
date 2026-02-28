@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  fraud-lab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fraud-lab-plus
+    ports:
+      - "8502:8501"
+    environment:
+      # OpenAI API Key (set this in .env file or pass via environment)
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+      # Optional: DeepSeek API Key
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+
+      # Optional: Ollama endpoint (if running Ollama separately)
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+
+      # Optional: LM Studio endpoint
+      - LMSTUDIO_BASE_URL=${LMSTUDIO_BASE_URL:-http://host.docker.internal:1234}
+
+      # Application directories
+      - DOCS_DIR=${DOCS_DIR:-docs}
+      - KB_OUTPUT_DIR=${KB_OUTPUT_DIR:-data/kb}
+      - UPLOAD_DIR=${UPLOAD_DIR:-data/uploads}
+      - DB_PATH=${DB_PATH:-data/fraud.db}
+
+    volumes:
+      # Persist data directories
+      - ./data:/app/data
+      - ./docs:/app/docs
+
+      # Optional: Mount .env file for local development
+      - ./.env:/app/.env:ro
+
+    restart: unless-stopped
+
+    # Optional: Add health check
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8501/_stcore/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+# Optional: Add Ollama service if you want to run it in Docker
+# Uncomment the following to run Ollama alongside the app
+#  ollama:
+#    image: ollama/ollama:latest
+#    container_name: ollama
+#    ports:
+#      - "11434:11434"
+#    volumes:
+#      - ollama_data:/root/.ollama
+#    restart: unless-stopped
+
+#volumes:
+#  ollama_data:

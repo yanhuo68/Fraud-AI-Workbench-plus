@@ -1,0 +1,133 @@
+/* Custom Styling for Sentinel Fraud AI Workbench - Professional Light Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #1E3A8A;
+    /* Deep Navy */
+    --background-color: #F8F9FA;
+    /* Off-White */
+    --sidebar-color: #FFFFFF;
+    --card-background: #FFFFFF;
+    --text-color: #1F2937;
+    /* Charcoal */
+    --accent-color: #2563EB;
+    /* Royal Blue */
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-radius: 12px;
+}
+
+/* Base Body Styles */
+.stApp {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* Custom Card Container */
+.stMetric {
+    background: var(--card-background);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+}
+
+.stMetric:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Professional Sidebar with Subtle Design Twist */
+[data-testid="stSidebar"] {
+    background-image: linear-gradient(180deg, #F0F4F8 0%, #FFFFFF 100%) !important;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Force Sidebar Text Visibility & Style */
+[data-testid="stSidebar"] .stText,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] p {
+    color: #1E3A8A !important;
+    /* Navy for labels */
+}
+
+/* Target Sidebar Radio - Premium feel */
+[data-testid="stSidebar"] .stRadio>div {
+    gap: 8px;
+}
+
+[data-testid="stSidebar"] .stRadio label {
+    background-color: transparent;
+    border-radius: 8px;
+    padding: 8px 12px !important;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+
+/* Hover state */
+[data-testid="stSidebar"] .stRadio label:hover {
+    background-color: rgba(37, 99, 235, 0.05) !important;
+    color: #2563EB !important;
+}
+
+/* Active state indicator (approximate for Streamlit) */
+[data-testid="stSidebar"] .stRadio div[role="radiogroup"]>label[data-checked="true"] {
+    background-color: rgba(37, 99, 235, 0.08) !important;
+    border-left: 3px solid #2563EB !important;
+    color: #1E3A8A !important;
+    font-weight: 600 !important;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    color: #111827 !important;
+}
+
+/* Force light text for specific dark backgrounds if needed, 
+   but here we prefer dark text on light backgrounds */
+
+/* Custom Buttons */
+.stButton>button {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+    background-color: #FFFFFF !important;
+    color: var(--primary-color) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.stButton>button:hover {
+    border-color: var(--accent-color) !important;
+    color: var(--accent-color) !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Hide Streamlit Menu/Footer */
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* Custom Footer */
+.custom-footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(248, 249, FA, 0.9);
+    color: #9CA3AF;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    border-top: 1px solid var(--border-color);
+}
